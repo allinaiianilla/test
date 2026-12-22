@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>英语音标发音练习</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 30px; background-color: #f7f9fc; color: #333; }
+        .card { background: white; padding: 25px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .phonetic { font-size: 1.8em; color: #1a73e8; margin-bottom: 15px; font-weight: bold; border-bottom: 2px solid #e8f0fe; padding-bottom: 8px; }
+        .word-btn { display: inline-block; padding: 12px 24px; margin: 8px; background-color: #1a73e8; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 1.3em; transition: all 0.2s ease; box-shadow: 0 2px 4px rgba(26,115,232,0.2); }
+        .word-btn:hover { background-color: #1557b0; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(26,115,232,0.3); }
+        .word-btn:active { transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="phonetic">/iː/ 长元音</div>
+        <button class="word-btn" onclick="speak('see')">see</button>
+        <button class="word-btn" onclick="speak('sleep')">sleep</button>
+        <button class="word-btn" onclick="speak('team')">team</button>
+    </div>
+
+    <div class="card">
+        <div class="phonetic">/ɪ/ 短元音</div>
+        <button class="word-btn" onclick="speak('sit')">sit</button>
+        <button class="word-btn" onclick="speak('bit')">bit</button>
+        <button class="word-btn" onclick="speak('fish')">fish</button>
+    </div>
+
+    <div class="card">
+        <div class="phonetic">/æ/ 开音</div>
+        <button class="word-btn" onclick="speak('cat')">cat</button>
+        <button class="word-btn" onclick="speak('apple')">apple</button>
+        <button class="word-btn" onclick="speak('plan')">plan</button>
+    </div>
+
+    <script>
+        function speak(word) {
+            // 清空当前的语音队列，确保点击即发声
+            window.speechSynthesis.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(word);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9; // 语速微调，方便听清发音细节
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+</html>
